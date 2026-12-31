@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Analysis History | SkillGap AI{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">SAVED REPORTS</span><h1>Analysis history</h1><p>Recent resume analyses stored in your local SQLite database.</p></div>
+<section class="panel">
+{% if records %}
+  {% for record in records %}
+  <article class="history-item">
+    <div><h3>{{ record.filename }}</h3><small>{{ record.created_at }}</small></div>
+    <p><b>Skills:</b> {{ record.extracted_skills|join(", ") }}</p>
+    <p><b>Top role:</b> {{ record.recommended_roles[0].role if record.recommended_roles else "Not available" }}</p>
+  </article>
+  {% endfor %}
+{% else %}<p>No analyses yet. Upload a resume to get started.</p>{% endif %}
+</section>
+{% endblock %}

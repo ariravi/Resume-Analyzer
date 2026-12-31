@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Analyze Resume | SkillGap AI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-pill"><span class="live-dot"></span> YOUR AI-POWERED CAREER COMPANION</div>
+  <h1>Make your next move<br><span class="gradient-text">your smartest one.</span></h1>
+  <p class="hero-copy">Turn your resume into a clear career direction. Discover your strengths, uncover skill gaps and get a learning roadmap built around your goals.</p>
+  <div class="hero-stats">
+    <div><strong>01</strong><span>Upload resume</span></div><i></i>
+    <div><strong>02</strong><span>Discover skills</span></div><i></i>
+    <div><strong>03</strong><span>Plan your growth</span></div>
+  </div>
+</section>
+<section class="upload-shell">
+  <div class="upload-heading"><div><span class="section-kicker">START HERE</span><h2>Let’s map your potential.</h2><p>Upload your latest resume and let AI do the analysis.</p></div><div class="upload-symbol">↗</div></div>
+  <form id="uploadForm" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+    <label class="dropzone" id="dropZone" for="resume">
+      <div class="upload-visual"><span>↑</span><i></i></div>
+      <strong>Drop your resume here</strong>
+      <span class="drop-sub">or <b>browse files</b> from your computer</span>
+      <small>PDF document · Maximum size 5 MB</small>
+      <input id="resume" type="file" name="resume" accept=".pdf,application/pdf" required>
+    </label>
+    <div class="file-info" id="fileInfo"><span class="file-badge">PDF</span><span id="fileName"></span><button type="button" id="removeFile" aria-label="Remove selected file">×</button></div>
+    <button class="button primary-button" id="analyzeButton" type="submit" disabled><span>Analyze my resume</span><b>→</b></button>
+    <p class="privacy-note">⌑ &nbsp;Your resume is analyzed locally by this application.</p>
+  </form>
+</section>
+<section class="feature-section">
+  <div class="feature-intro"><span class="section-kicker">WHAT YOU’LL GET</span><h2>Clarity at every<br>step of your career.</h2></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon icon-violet">✧</div><span class="feature-number">01 / IDENTIFY</span><h3>Skill discovery</h3><p>Extract the technical skills already present in your resume and see your current strengths.</p><span class="feature-arrow">↗</span></article>
+    <article class="feature-card"><div class="feature-icon icon-blue">⌁</div><span class="feature-number">02 / MATCH</span><h3>Career matching</h3><p>Explore relevant job roles ranked using text similarity and required-skill coverage.</p><span class="feature-arrow">↗</span></article>
+    <article class="feature-card"><div class="feature-icon icon-orange">◎</div><span class="feature-number">03 / GROW</span><h3>Learning roadmap</h3><p>Understand missing skills and get focused suggestions for your next learning steps.</p><span class="feature-arrow">↗</span></article>
+  </div>
+</section>
+{% endblock %}

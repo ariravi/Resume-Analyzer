@@ -1,0 +1,32 @@
+[
+  {
+    "role": "Python Developer",
+    "description": "Builds Python applications, APIs and backend services.",
+    "skills": ["Python", "OOP", "SQL", "Flask", "Git", "REST API", " debugging", " testing"]
+  },
+  {
+    "role": "Data Analyst",
+    "description": "Analyzes data and communicates business insights.",
+    "skills": ["Python", "SQL", "Excel", "Pandas", "NumPy", "Power BI", "Statistics", "Data Visualization"]
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "description": "Develops, evaluates and deploys machine learning models.",
+    "skills": ["Python", "Machine Learning", "Scikit-learn", "Pandas", "NumPy", "Statistics", "NLP", "TensorFlow", "SQL"]
+  },
+  {
+    "role": "Web Developer",
+    "description": "Creates responsive websites and web applications.",
+    "skills": ["HTML", "CSS", "JavaScript", "Python", "Flask", "SQL", "Git", "REST API"]
+  },
+  {
+    "role": "Data Scientist",
+    "description": "Uses statistics and machine learning to solve data problems.",
+    "skills": ["Python", "SQL", "Statistics", "Machine Learning", "Pandas", "NumPy", "Data Visualization", "NLP", "Deep Learning"]
+  },
+  {
+    "role": "Cloud / DevOps Engineer",
+    "description": "Automates infrastructure, deployment and cloud operations.",
+    "skills": ["Linux", "Git", "Docker", "AWS", "CI/CD", "Python", "Networking", "Kubernetes"]
+  }
+]

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Analysis Results | SkillGap AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <span class="eyebrow">ANALYSIS COMPLETE</span>
+  <h1>Your career insights</h1>
+  <p>Resume: {{ result.filename }}</p>
+</div>
+<section class="panel">
+  <h2>Technical skills identified</h2>
+  {% if result.extracted_skills %}
+    <div class="chips">{% for skill in result.extracted_skills %}<span class="chip">{{ skill }}</span>{% endfor %}</div>
+  {% else %}<p>No supported skills found.</p>{% endif %}
+</section>
+<section class="panel">
+  <h2>Recommended career roles</h2>
+  <p class="muted">Scores are estimates based on resume text similarity and required-skill coverage, not hiring probabilities.</p>
+  {% for role in result.top_roles %}
+  <article class="role-card">
+    <div class="role-top"><div><h3>{{ role.role }}</h3><p>{{ role.description }}</p></div><strong class="score">{{ role.score }}%</strong></div>
+    <div class="meter"><span style="width: {{ role.score }}%"></span></div>
+    <p><b>Skill coverage:</b> {{ role.match_percentage }}%</p>
+    <p><b>Matched:</b> {{ role.matched_skills|join(", ") if role.matched_skills else "None" }}</p>
+    <p><b>Missing:</b> {{ role.missing_skills|join(", ") if role.missing_skills else "No gaps identified" }}</p>
+  </article>
+  {% endfor %}
+</section>
+<section class="panel">
+  <h2>Priority learning recommendations</h2>
+  {% if result.learning_recommendations %}
+    <ul class="learning-list">
+    {% for item in result.learning_recommendations %}
+      <li><b>{{ item.skill }}</b><span>{{ item.suggestion }}</span></li>
+    {% endfor %}
+    </ul>
+  {% else %}<p>Your detected skills cover the top recommended role's listed requirements.</p>{% endif %}
+</section>
+<a class="button secondary" href="{{ url_for('index') }}">Analyze another resume</a>
+{% endblock %}
